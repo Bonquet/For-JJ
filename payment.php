@@ -85,9 +85,8 @@ $whatsapp_url = "https://wa.me/" . str_replace('+', '', WHATSAPP_NUMBER) . "?tex
             </div>
             
             <div style="text-align: center; margin-top: 30px;">
-                <form id="payment-form" data-order-id="<?php echo $order_id; ?>">
-                    <button type="submit" id="payment-btn" class="btn">I've Made Payment</button>
-                </form>
+                <!-- Fixed: Changed from form to direct link for better compatibility -->
+                <a href="<?php echo $whatsapp_url; ?>" id="payment-btn" class="btn" target="_blank">I've Made Payment</a>
             </div>
         </div>
         
@@ -118,26 +117,6 @@ $whatsapp_url = "https://wa.me/" . str_replace('+', '', WHATSAPP_NUMBER) . "?tex
         </div>
     </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const paymentForm = document.getElementById('payment-form');
-    
-    paymentForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Show loading state
-        const paymentBtn = document.getElementById('payment-btn');
-        paymentBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-        paymentBtn.disabled = true;
-        
-        // Redirect to WhatsApp after a short delay
-        setTimeout(function() {
-            window.location.href = '<?php echo $whatsapp_url; ?>';
-        }, 1500);
-    });
-});
-</script>
 
 <style>
 .payment-container {
